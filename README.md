@@ -3,8 +3,8 @@
 פרויקט גמר במערכות Embedded על בסיס לוח תואם Arduino Uno (Freenove Control Board), הכולל מכונת מצבים, שכבת HAL, פסיקות עם מניעת רעשים וגישה אטומית למידע משותף, אימות כפול ושליטה/דיווח ב-UART[cite: 2, 12].
 
 ## חברות הצוות
-- [שם חברת צוות 1]
-- [שם חברת צוות 2]
+- שירי קטס
+- חנה דינה אדלר
 
 ## רכיבים וספריות
 - **חומרה:** Freenove Control Board, Keypad 4x4, LCD1602 (I2C), Servo Motor, Buzzer, Vibration Switch, Push Button, נורות LED (ירוקה ואדומה) ונגדי הגבלת זרם.
