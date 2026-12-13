@@ -12,7 +12,7 @@ void halLcdShow(const char* line1, const char* line2);
 char halReadKeypadKey(void);
 bool halReadResetButtonDebounced(uint32_t nowMs);
 
-// פסיקה ומידע משותף עם מנגנון הגנה אטומית
+
 void halVibrationIsr(void);
 bool halConsumeVibrationEvent(uint32_t nowMs);
 

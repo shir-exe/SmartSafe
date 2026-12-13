@@ -22,7 +22,6 @@ namespace {
   Keypad keypad(makeKeymap(KEYMAP), rowPinsCopy, colPinsCopy, KEYPAD_ROWS, KEYPAD_COLS);
   LiquidCrystal_I2C lcd(LCD_I2C_ADDR, LCD_COLS, LCD_ROWS);
 
-  // שימוש בפולס PWM ישיר של 50Hz ללא תלות ב-Timer1/Timer2
   void writeServoPulseUs(uint16_t pulseUs) {
     for (uint8_t i = 0; i < 15; i++) {
       digitalWrite(PIN_SERVO, HIGH);
@@ -46,7 +45,6 @@ namespace {
 
 void halVibrationIsr(void) {
   uint32_t nowUs = micros();
-  // סינון מהיר ב-ISR למניעת סערת פסיקות ממגען מכני
   if ((uint32_t)(nowUs - isrLastVibMicros) > 20000UL) {
     isrLastVibMicros = nowUs;
     isrVibFlag = true;
@@ -134,7 +132,6 @@ bool halReadResetButtonDebounced(uint32_t nowMs) {
 bool halConsumeVibrationEvent(uint32_t nowMs) {
   bool pending = false;
 
-  // קטע קריטי: כיבוי זמני של פסיקה בזמן קריאה ואיפוס של מידע משותף
   noInterrupts();
   pending = isrVibFlag;
   isrVibFlag = false;

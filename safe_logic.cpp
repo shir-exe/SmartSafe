@@ -96,7 +96,6 @@ namespace {
 
   void handleUartCommand(const char* cmd, uint32_t nowMs) {
 
-    // פקודת אימות כפול: AUTH:9999
     if (strncmp(cmd, "AUTH:", 5) == 0) {
       const char* token = cmd + 5;
 
@@ -122,7 +121,6 @@ namespace {
       return;
     }
 
-    // פקודת שינוי קוד ראשי: SET_CODE:4321
     if (strncmp(cmd, "SET_CODE:", 9) == 0) {
       const char* newCode = cmd + 9;
 
@@ -139,7 +137,6 @@ namespace {
       return;
     }
 
-    // פקודת נעילה מרחוק: LOCK
     if (strcmp(cmd, "LOCK") == 0) {
       failedAttempts = 0;
       enterState(STATE_LOCKED, nowMs);
@@ -169,11 +166,9 @@ namespace {
           enterState(STATE_ERROR, nowMs);
         }
         else if (lineLen > 0) {
-          // התיקון: קודם מעבדים את הפקודה ורק אחר כך מאפסים את הבאפר
           handleUartCommand(uartLineBuf, nowMs);
         }
 
-        // איפוס הבאפר לאחר סיום העיבוד
         uartLineLen = 0;
         uartLineOverflow = false;
         uartLineBuf[0] = '\0';
@@ -240,7 +235,6 @@ void safeLogicInit(void) {
 void safeLogicTick(uint32_t nowMs) {
   pollUart(nowMs);
 
-  // בדיקת אירוע רטט מהפסיקה כשהמערכת נעולה
   if (halConsumeVibrationEvent(nowMs)) {
     if (currentState == STATE_LOCKED ||
         currentState == STATE_ENTERING_CODE ||
@@ -251,13 +245,11 @@ void safeLogicTick(uint32_t nowMs) {
     }
   }
 
-  // לחצן איפוס / נעילה
   if (halReadResetButtonDebounced(nowMs)) {
     failedAttempts = 0;
     enterState(STATE_LOCKED, nowMs);
   }
 
-  // קליטת מקשים מה-Keypad
   char key = halReadKeypadKey();
 
   if (key != SAFE_NO_KEY) {
@@ -265,9 +257,6 @@ void safeLogicTick(uint32_t nowMs) {
     if (currentState == STATE_LOCKED) {
       clearEnteredCode();
       enterState(STATE_ENTERING_CODE, nowMs);
-
-      Serial.print(F("KEY:"));
-      Serial.println(key);
     }
 
     if (currentState == STATE_ENTERING_CODE) {
@@ -308,7 +297,6 @@ void safeLogicTick(uint32_t nowMs) {
     }
   }
 
-  // מעברי זמן (timeouts והתאוששות)
   if (currentState == STATE_WAIT_2FA &&
       ((nowMs - stateEnteredMs) >= AUTH_TIMEOUT_MS)) {
 
@@ -332,7 +320,6 @@ void safeLogicTick(uint32_t nowMs) {
 
   updateDisplay(nowMs);
 
-  // דיווח סטטוס מחזורי ב-UART
   if ((nowMs - lastReportTickMs) >= STATUS_REPORT_MS) {
     lastReportTickMs = nowMs;
 
